@@ -1,0 +1,8 @@
+kaggle
+outputs
+__pycache__
+*.pyc
+.ipynb_checkpoints
+.git
+.venv
+venv

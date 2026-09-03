@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breed Compare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">PyTorch · 70-breed test set</p>
+      <h1>Breed Compare</h1>
+    </div>
+    <dl class="meta" id="meta">
+      <div><dt>Model</dt><dd id="meta-model">loading</dd></div>
+      <div><dt>Classes</dt><dd id="meta-classes">—</dd></div>
+      <div><dt>Device</dt><dd id="meta-device">—</dd></div>
+      <div><dt>Val F1</dt><dd id="meta-f1">—</dd></div>
+    </dl>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="Image input">
+      <form id="upload-form">
+        <label class="drop" id="drop-zone" for="file-input">
+          <input id="file-input" type="file" accept="image/*" hidden />
+          <span class="drop-title">Drop a photo, or click to choose</span>
+          <span class="drop-hint">JPG or PNG · the network returns top-5 breeds and a Grad-CAM overlay</span>
+        </label>
+      </form>
+      <div class="viewport" id="viewport">
+        <p class="placeholder">No image yet</p>
+      </div>
+      <div class="stage-bar">
+        <label class="toggle">
+          <input type="checkbox" id="cam-toggle" checked />
+          Show attention overlay
+        </label>
+        <span id="latency" class="muted"></span>
+      </div>
+    </section>
+
+    <aside class="panel" aria-live="polite">
+      <h2>Ranking</h2>
+      <p class="lede" id="status">Upload a dog photo to classify breed.</p>
+      <ol class="ranks" id="ranks"></ol>
+    </aside>
+  </main>
+
+  <section class="samples" aria-label="Test-set examples">
+    <div class="samples-head">
+      <h2>From the held-out test split</h2>
+      <p>Click a photo to run the same pipeline used for uploads.</p>
+    </div>
+    <div class="strip" id="samples"></div>
+  </section>
+
+  <footer>
+    <p>One project: from-scratch CNN vs MobileNetV3 transfer learning, evaluated on a real test split — not a 5-breed notebook demo.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

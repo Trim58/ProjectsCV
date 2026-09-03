@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CitePDF</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>CitePDF</h1>
+        <p>Answers from your PDF, with page numbers. Nothing else.</p>
+      </div>
+      <p id="status" class="status">…</p>
+    </header>
+
+    <section class="bar">
+      <label class="btn">
+        Upload PDF
+        <input id="file" type="file" accept="application/pdf" hidden />
+      </label>
+      <button id="sample" type="button" class="btn ghost">Load sample</button>
+      <button id="reset" type="button" class="btn ghost">Clear</button>
+      <ul id="docs"></ul>
+    </section>
+
+    <main id="thread"></main>
+
+    <form id="form">
+      <input id="q" autocomplete="off" placeholder="Ask something the PDF can prove" />
+      <button type="submit">Ask</button>
+    </form>
+
+    <p class="hints">
+      Try:
+      <button type="button" data-q="Who is the CEO?">CEO</button>
+      <button type="button" data-q="What is the payload of Atlas-7?">Payload</button>
+      <button type="button" data-q="What is the capital of France?">Unrelated</button>
+    </p>
+    <script src="/app.js"></script>
+  </body>
+</html>
