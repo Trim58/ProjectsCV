@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PdfTranslator</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body class="loading">
+    <header>
+      <div class="title">
+        <p class="mark">FR<span>NL</span></p>
+        <div>
+          <h1>PdfTranslator</h1>
+          <p>French and Dutch text PDFs. Saved wording is reused from Chroma before Gemini translates the rest.</p>
+        </div>
+      </div>
+      <p id="status" class="status">Preparing the embedding model. The first run downloads it once.</p>
+    </header>
+
+    <section class="controls">
+      <label class="file">
+        <input id="file" type="file" accept="application/pdf" />
+        <span id="file-label">Choose PDF</span>
+      </label>
+      <label class="direction">
+        Direction
+        <select id="direction">
+          <option value="auto">Detect automatically</option>
+          <option value="fr-nl">Français → Nederlands</option>
+          <option value="nl-fr">Nederlands → Français</option>
+        </select>
+      </label>
+      <button id="go" type="button">Translate</button>
+      <button id="sample" type="button" class="ghost">Translate sample</button>
+      <button id="clear" type="button" class="ghost">Clear saved translations</button>
+      <label class="file ghost-file">
+        <input id="glossary" type="file" accept=".csv,text/csv" />
+        <span>Add glossary CSV</span>
+      </label>
+    </section>
+
+    <p id="error" class="banner error" hidden></p>
+
+    <div class="layout">
+      <main id="result">
+        <section class="empty">
+          <h2>What happens when you translate</h2>
+          <ol>
+            <li>The PDF is read one page at a time.</li>
+            <li>LangChain splits each page into short segments. Overlap is 0, so a sentence is never translated twice.</li>
+            <li>Chroma supplies glossary terms that appear in the segment, and any similar sentence saved earlier.</li>
+            <li>Gemini translates the segments that are not already saved. Those pairs are written back to Chroma.</li>
+            <li>A new PDF is built from the translated text, one source page at a time.</li>
+          </ol>
+          <p class="note">The sample is a two-page internal note, in French and in Dutch. Text PDFs only — a scan has no text to translate.</p>
+        </section>
+      </main>
+      <aside id="memory" class="panel">
+        <h2>Memory</h2>
+        <p class="muted">Loading glossary…</p>
+      </aside>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
